@@ -1,0 +1,10 @@
+date,target,forecasted_value,selected_model
+2023-12-06,monthly_income,3952.1117209456534,Random Forest
+2024-01-05,monthly_income,4055.8646541769313,Random Forest
+2024-02-04,monthly_income,3954.2792777157847,Random Forest
+2023-12-06,monthly_expense_total,3014.3044692453313,Random Forest
+2024-01-05,monthly_expense_total,2985.0837421716174,Random Forest
+2024-02-04,monthly_expense_total,2891.2250783633967,Random Forest
+2023-12-06,actual_savings,1149.633061825601,Random Forest
+2024-01-05,actual_savings,1188.472824657882,Random Forest
+2024-02-04,actual_savings,1194.7064453547246,Random Forest

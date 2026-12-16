@@ -250,8 +250,8 @@ class SecurityTests(unittest.TestCase):
 
 
 @contextmanager
-def running_server(access, tls=None):
-    with WorkspaceServer(("127.0.0.1", 0), tls=tls, access=access) as server:
+def running_server(access, tls=None, **options):
+    with WorkspaceServer(("127.0.0.1", 0), tls=tls, access=access, **options) as server:
         thread = Thread(target=server.serve_forever, daemon=True)
         thread.start()
         try:
@@ -281,6 +281,31 @@ def http_request(port, path, payload=None, cookie="", extra=None, context=None):
         return response.status, value, response.headers
     finally:
         connection.close()
+
+
+class DemoTests(unittest.TestCase):
+    def test_render_demo(self):
+        from render_demo import DemoCredentials, https_origin
+        frontend = https_origin("https://demo.example.org")
+        with self.assertRaises(ValueError):
+            https_origin("https://demo.example.org/path")
+        credentials = DemoCredentials([FIRST, SECOND], "sample")
+        self.assertFalse(credentials.verify("missing", "sample"))
+        self.assertFalse(credentials.verify(FIRST, "wrong"))
+        self.assertTrue(credentials.verify(SECOND, "sample"))
+        headers = {"Host": "demo.onrender.com", "Origin": frontend}
+        payload = {"profile": FIRST, "password": "sample"}
+        with running_server(AccessControl(credentials), origins={"https://demo.onrender.com"},
+                            behind_https_proxy=True, frontend_origins={frontend}) as port:
+            for bad in ({"Origin": "https://other.example.org"}, {"Host": "other.example.org"}):
+                self.assertEqual(http_request(port, "/api/login", payload, extra=headers | bad)[0], 403)
+            status, _, response = http_request(port, "/api/login", payload, extra=headers)
+            self.assertEqual(status, 200)
+            self.assertIn("Secure", response["Set-Cookie"])
+            cookie = response["Set-Cookie"].split(";", 1)[0]
+            status, data, _ = http_request(port, "/api/workspace", cookie=cookie, extra=headers)
+            self.assertEqual(status, 200)
+            self.assertEqual(data["profile"], FIRST)
 
 
 class HttpTests(unittest.TestCase):

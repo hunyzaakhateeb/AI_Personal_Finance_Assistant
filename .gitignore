@@ -16,3 +16,4 @@ __pycache__/
 data/raw/
 data/cleaned/
 data/eda_results/
+.vercel/

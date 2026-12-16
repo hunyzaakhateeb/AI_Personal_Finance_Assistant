@@ -82,13 +82,16 @@ def workspace():
 
 
 class WorkspaceServer(ThreadingHTTPServer):
-    def __init__(self, address, origins=None, tls=None, access=None):
+    def __init__(self, address, origins=None, tls=None, access=None, *,
+                 behind_https_proxy=False, frontend_origins=()):
         self.access = access or AccessControl()
         self.tls = tls
+        self.https = bool(tls) or behind_https_proxy
+        self.frontend_origins = frozenset(frontend_origins)
         self.workers = BoundedSemaphore(24)
         self.password_workers = BoundedSemaphore(2)
         super().__init__(address, WorkspaceHandler)
-        scheme = "https" if tls else "http"
+        scheme = "https" if self.https else "http"
         self.origins = origins or {f"{scheme}://{host}:{self.server_port}" for host in ("127.0.0.1", "localhost")}
 
     def process_request(self, request, client_address):
@@ -128,12 +131,13 @@ class WorkspaceHandler(BaseHTTPRequestHandler):
 
     def allowed_request(self):
         origin = self.headers.get("Origin")
-        scheme = "https" if self.server.tls else "http"
+        scheme = "https" if self.server.https else "http"
         host_origin = f"{scheme}://{self.headers.get('Host', '')}"
-        default_port = ":443" if self.server.tls else ":80"
+        default_port = ":443" if self.server.https else ":80"
         normalized_host = host_origin.removesuffix(default_port)
         allowed = {item.removesuffix(default_port) for item in self.server.origins}
-        if normalized_host in allowed and (origin is None or origin == normalized_host or origin == host_origin):
+        if normalized_host in allowed and (origin in (None, normalized_host, host_origin)
+                                           or origin in self.server.frontend_origins):
             if self.headers.get("Sec-Fetch-Site") not in {"cross-site", "same-site"} or self.command == "GET":
                 return True
         audit("request_origin_denied")
@@ -151,7 +155,7 @@ class WorkspaceHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Security-Policy",
                          "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
                          "object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'")
-        if self.server.tls:
+        if self.server.https:
             self.send_header("Strict-Transport-Security", "max-age=31536000")
         for header, value in headers:
             self.send_header(header, value)
@@ -259,7 +263,7 @@ class WorkspaceHandler(BaseHTTPRequestHandler):
             self.answer_question()
 
     def session_header(self, token, max_age):
-        secure = "; Secure" if self.server.tls else ""
+        secure = "; Secure" if self.server.https else ""
         return "Set-Cookie", f"{SESSION_COOKIE}={token}; Path=/; Max-Age={max_age}; HttpOnly; SameSite=Strict{secure}"
 
     def login(self):
