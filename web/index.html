@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <meta name="description" content="Folio brings your financial records, trends, and assistant into one workspace.">
+  <title>Folio · Finance workspace</title>
+  <link rel="icon" type="image/png" href="/folio.png">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/dashboard.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <aside class="sidebar" aria-label="Workspace navigation">
+    <a class="brand" href="#overview" aria-label="Folio overview"><span class="brand-mark"><canvas data-icon="brand" aria-hidden="true"></canvas></span>folio<span class="brand-stop">.</span></a>
+    <div class="sidebar-main">
+      <p class="nav-label">Workspace</p>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#overview" data-route="overview" aria-current="page"><canvas data-icon="grid" aria-hidden="true"></canvas><span>Overview</span></a>
+        <a href="#activity" data-route="activity"><canvas data-icon="activity" aria-hidden="true"></canvas><span>Activity</span></a>
+        <a href="#insights" data-route="insights"><canvas data-icon="chart" aria-hidden="true"></canvas><span>Insights</span></a>
+        <a href="#assistant" data-route="assistant"><canvas data-icon="spark" aria-hidden="true"></canvas><span>Assistant</span></a>
+      </nav>
+    </div>
+    <div class="sidebar-bottom">
+      <a class="sidebar-assistant" href="#assistant">
+        <span class="sidebar-spark"><canvas data-icon="spark" aria-hidden="true"></canvas></span>
+        <strong>Folio Assistant</strong>
+        <span>Ask questions about<br>your financial records.</span>
+        <span class="sidebar-action">Open assistant <canvas data-icon="chevron-right" aria-hidden="true"></canvas></span>
+      </a>
+      <div class="sidebar-foot"><canvas data-icon="layers" aria-hidden="true"></canvas> Historical data workspace</div>
+    </div>
+  </aside>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="breadcrumb"><span>Workspace</span><canvas data-icon="chevron-right" aria-hidden="true"></canvas><strong id="current-page">Overview</strong></div>
+      <a class="mobile-brand brand" href="#overview" aria-label="Folio overview"><span class="brand-mark"><canvas data-icon="brand" aria-hidden="true"></canvas></span>folio<span class="brand-stop">.</span></a>
+      <div class="account">
+        <span class="account-profile"><span class="avatar"><canvas data-icon="profile" aria-hidden="true"></canvas></span><span id="profile-name"></span></span>
+        <button class="button" id="sign-out" type="button">Sign out</button>
+      </div>
+    </header>
+    <main id="main" tabindex="-1" aria-busy="true">
+      <div class="page-head"><div><h1>Overview</h1><p>A clear view of your income, spending, and savings.</p></div></div>
+      <div class="panel loading-state" role="status">Loading financial records…</div>
+    </main>
+  </div>
+  <div id="sign-out-error" class="form-error account-error" role="alert"></div>
+  <div id="announcer" class="sr-only" role="status"></div>
+</body>
+</html>

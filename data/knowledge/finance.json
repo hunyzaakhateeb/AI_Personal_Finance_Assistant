@@ -1,0 +1,73 @@
+[
+  {
+    "id": "budget", "topic": "budgeting", "title": "SEBI Investor · Financial goals and budgeting",
+    "url": "https://investor.sebi.gov.in/moneymatters-budandfinangoal.html",
+    "keywords": "budget cash flow cut spending spending plan paycheck expenses",
+    "paragraphs": [
+      "Build a spending plan by writing down take-home income, necessary bills, flexible spending, debt payments, and savings contributions. Review actual spending against the plan regularly to see where to adjust.",
+      "Turn a broad goal into a target amount and a deadline. Review your available income and commitments to decide whether the goal is realistic and revise it when your circumstances change."
+    ]
+  },
+  {
+    "id": "spending", "topic": "spending", "title": "CFPB · Assess your spending",
+    "url": "https://www.consumerfinance.gov/owning-a-home/prepare/assess-your-spending/",
+    "keywords": "spending expenses spending tracker receipts recurring outliers unusual records",
+    "paragraphs": [
+      "Use receipts and account statements to track spending over a full budget cycle. Check for occasional costs as well as recurring expenses so the budget reflects what you actually pay.",
+      "Include savings contributions in your budget alongside bills and living costs. Review flexible expenses to identify changes you can sustain."
+    ]
+  },
+  {
+    "id": "savings", "topic": "savings", "title": "CFPB · Your Money, Your Goals savings tools",
+    "url": "https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/",
+    "keywords": "save savings goal plan set aside paycheck deposit cash flow",
+    "paragraphs": [
+      "Choose a savings goal and a date. Break the remaining target into regular contributions and compare the contribution with the cash left after bills and essential expenses.",
+      "Check when money comes in and when bills fall due before deciding when to transfer savings. Track contributions and revisit them if income or expenses change."
+    ]
+  },
+  {
+    "id": "emergency", "topic": "emergency funds", "title": "CFPB · Building an emergency fund",
+    "url": "https://www.consumerfinance.gov/an-essential-guide-to-building-an-emergency-fund/",
+    "keywords": "emergency safety net rainy day reserve buffer financial shock job loss",
+    "paragraphs": [
+      "An emergency fund is money set aside for unexpected costs or lost income. Use the cost of likely emergencies and the stability of your income to choose a starting target.",
+      "Keep the emergency reserve somewhere safe and accessible. Start with a contribution that fits your cash flow and rebuild the reserve after using it."
+    ]
+  },
+  {
+    "id": "debt", "topic": "debt management", "title": "CFPB · Reducing debt worksheet",
+    "url": "https://files.consumerfinance.gov/f/documents/cfpb_ymyg-toolkit_reducing-debt-worksheet.pdf",
+    "keywords": "debt borrowing repay loans credit card payoff avalanche snowball interest minimum payments",
+    "paragraphs": [
+      "List each debt with the outstanding balance, interest rate, and minimum payment. Keep minimum payments current before directing extra money toward a chosen debt.",
+      "Prioritising the highest interest rate can reduce interest costs. Paying the smallest balance first can offer early milestones but may leave more expensive debt accruing interest."
+    ]
+  },
+  {
+    "id": "invest", "topic": "investments", "title": "SEBI Investor · Factors to consider before investing",
+    "url": "https://investor.sebi.gov.in/investment-thingsbeforeinv.html",
+    "keywords": "invest investments portfolio shares stocks asset allocation diversification volatility risk",
+    "paragraphs": [
+      "Assess potential investments against your goal, time horizon, and ability to take losses. Investment values can fall, so consider how soon you will need the money.",
+      "Spread investments across assets that respond differently to market conditions to reduce concentration risk. Compare costs and understand the risks before choosing a product."
+    ]
+  },
+  {
+    "id": "literacy", "topic": "financial literacy", "title": "SEBI Investor · Inflation and purchasing power",
+    "url": "https://investor.sebi.gov.in/moneymatters-inflation.html",
+    "keywords": "inflation purchasing power rising prices cost of living real return",
+    "paragraphs": [
+      "Inflation reduces purchasing power when prices rise. The same amount of money will buy fewer goods and services if prices rise and the amount stays fixed.",
+      "When planning a future goal, review whether its anticipated cost has changed. Compare the purchasing power of your savings over time as well as the balance shown on a statement."
+    ]
+  },
+  {
+    "id": "credit", "topic": "credit literacy", "title": "CFPB · Understanding credit scores",
+    "url": "https://www.consumerfinance.gov/ask-cfpb/how-do-i-get-and-keep-a-good-credit-score-en-318/",
+    "keywords": "credit score rating credit history report on time utilization balance",
+    "paragraphs": [
+      "Pay bills on time, monitor balances against credit limits, and check your credit reports for mistakes. Review the information in the report if a score changes unexpectedly."
+    ]
+  }
+]
