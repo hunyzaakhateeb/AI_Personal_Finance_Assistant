@@ -2,6 +2,26 @@
 
 Folio is a browser and terminal workspace for a historical personal-finance dataset. It provides a financial overview, searchable activity, forecasts, and a source-cited financial assistant. Browser and terminal sessions use the same provisioned accounts.
 
+## Hosted demo
+
+[Open the website](https://folio-hunyzaakhateeb.vercel.app) or use the
+[Render service directly](https://folio-hunyzaakhateeb.onrender.com).
+The public demo uses the three approved snapshots in `data/demo/` and a
+shared password. Treat every included record as public. Never put private
+data in this folder. The local account database and keys stay on your Mac.
+
+Render deploys `main` with `pip install -r requirements.txt` and
+`python render_demo.py`. Check readiness at `/login`. Set
+`FOLIO_DEMO_PASSWORD` in the Render dashboard and `FOLIO_SITE_ORIGIN` to
+the exact HTTPS Vercel production origin without a trailing slash. The
+demo uses local assistant responses. After a restart, sign in again.
+
+Vercel serves only `web/`. Its `vercel.json` forwards `/api/*` requests to
+Render under the website's domain. To publish frontend changes from the
+linked Mac, run `cd web && npx vercel deploy --prod`. If you move either
+service, update the corresponding origin, redeploy, then verify login,
+dashboard, assistant and sign-out on both URLs.
+
 ## Run locally
 
 Use Python 3.10 or later.
@@ -105,5 +125,3 @@ The suite exercises retrieval relevance, financial output parity, valid and inva
 
 Folio is a single-process application. Accounts are provisioned by the operator and state is local. MFA, self-service password recovery, and shared sessions or rate limits across multiple hosts are outside this implementation. The corpus is curated and covers a limited set of financial-literacy topics, and historical model outputs do not predict current balances or market returns.
 
-python app.py --create-account 1001
-source .venv/bin/activate python app.py --web-only
