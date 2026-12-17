@@ -123,6 +123,19 @@ class AssistantTests(unittest.TestCase):
         self.assertIn("emergency", actual["explanation"].lower())
         self.assertIn("[1]", actual["explanation"])
 
+    def test_provider_error_is_logged_without_its_contents(self):
+        error = RuntimeError("private provider response")
+        error.code = 429
+        with patch.dict(os.environ, {"FOLIO_ENABLE_GEMINI": "1"}), \
+             patch.object(response.intents, "API_KEY", "test-only"), \
+             patch.object(response.intents, "create_gemini_client", side_effect=error), \
+             patch.object(response, "audit") as audit:
+            actual = response.answer("How do I prepare for a rainy day?", self.user)
+        audit.assert_called_once_with("gemini_fallback_http_429", "web")
+        self.assertEqual(actual["explanation_type"], "Local grounded guidance")
+        self.assertIn("emergency", actual["sources"][0]["title"].lower())
+        self.assertNotIn("private provider response", str(actual))
+
     def test_outage_invalid_output_and_data_minimization(self):
         calls = []
         source_response = {

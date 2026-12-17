@@ -5,7 +5,8 @@ import os
 from urllib.parse import urlsplit
 
 from app import WorkspaceServer, assistant, workspace
-from src.security import AccessControl, configure_audit, password_bytes
+from src import financial_intent
+from src.security import AccessControl, audit, configure_audit, password_bytes
 
 
 class DemoCredentials:
@@ -30,6 +31,13 @@ def main():
     if os.environ.get("RENDER") != "true":
         raise SystemExit("Use app.py locally. This entry point requires Render HTTPS.")
     configure_audit()
+    if os.environ.get("FOLIO_ENABLE_GEMINI") == "1":
+        if financial_intent.genai is None:
+            audit("gemini_sdk_unavailable")
+        elif not financial_intent.API_KEY:
+            audit("gemini_key_missing")
+        else:
+            audit("gemini_configured")
     origin = https_origin(os.environ["RENDER_EXTERNAL_URL"])
     frontend = os.environ.get("FOLIO_SITE_ORIGIN")
     sites = {https_origin(frontend)} if frontend else set()

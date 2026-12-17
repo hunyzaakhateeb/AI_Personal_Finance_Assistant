@@ -167,9 +167,10 @@ def gemini_plan(intent, candidates, channel):
                 system_instruction=(
                     "Compose a short grounded financial explanation for the request type. "
                     "Choose a lead and order up to four supplied section IDs. "
-                    "Start with the relevant method or profile signal when available and include the most "
-                    "useful educational guidance. Return a JSON object containing lead and sections. "
-                    "Only use the IDs in the supplied data."
+                    "If a method section is present, include it first. Include at least one section "
+                    "with a non-null source whenever available. Prioritize the most relevant guidance, "
+                    "using the profile signal when applicable. Return a JSON object containing lead "
+                    "and sections. Only use IDs in the supplied data and never repeat an ID."
                 ),
                 response_mime_type="application/json",
                 response_schema={
@@ -187,8 +188,15 @@ def gemini_plan(intent, candidates, channel):
             ),
         )
         return validate_plan(json.loads(response.text), candidates)
-    except Exception:
-        audit("gemini_fallback", channel)
+    except Exception as error:
+        # Never log a provider exception body, request, key or model response.
+        code = getattr(error, "code", None)
+        if isinstance(code, int) and 400 <= code < 600:
+            audit(f"gemini_fallback_http_{code}", channel)
+        elif isinstance(error, ValueError):
+            audit("gemini_fallback_invalid_response", channel)
+        else:
+            audit("gemini_fallback", channel)
         return None
     finally:
         if client is not None:

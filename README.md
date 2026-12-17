@@ -4,17 +4,22 @@ Folio is a browser and terminal workspace for a historical personal-finance data
 
 ## Hosted demo
 
-[Open the website](https://folio-hunyzaakhateeb.vercel.app) or use the
+[Open the website](https://folioassistant.vercel.app) or use the
 [Render service directly](https://folio-hunyzaakhateeb.onrender.com).
 The public demo uses the three approved snapshots in `data/demo/` and a
 shared password. Treat every included record as public. Never put private
-data in this folder. The local account database and keys stay on your Mac.
+data in this folder. Keep credentials out of Git and the Vercel frontend.
 
 Render deploys `main` with `pip install -r requirements.txt` and
 `python render_demo.py`. Check readiness at `/login`. Set
 `FOLIO_DEMO_PASSWORD` in the Render dashboard and `FOLIO_SITE_ORIGIN` to
-the exact HTTPS Vercel production origin without a trailing slash. The
-demo uses local assistant responses. After a restart, sign in again.
+the exact HTTPS Vercel production origin without a trailing slash.
+Configure `GEMINI_API_KEY` in Render's environment, set `FOLIO_ENABLE_GEMINI=1`
+and `GEMINI_MODEL=gemini-3.5-flash-lite`, then deploy. After a restart, sign in again.
+Ask "How do I prepare for a rainy day?" and check for **Gemini-composed guidance**
+and a numbered emergency fund citation. **Local grounded guidance** indicates
+that the local fallback handled the question. Render logs show configuration
+and fallback events without the API key or question.
 
 Vercel serves only `web/`. Its `vercel.json` forwards `/api/*` requests to
 Render under the website's domain. To publish frontend changes from the
@@ -61,18 +66,16 @@ export FOLIO_EMBEDDING_MODEL="$PWD/.folio-model/minilm"
 
 Folio loads the model from a local directory with remote code disabled. It blends the sentence embeddings with the built-in relevance scores. The index is held in memory and rebuilt on restart from the repository’s public corpus. An unavailable model falls back to the built-in index. [MiniLM model card](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2)
 
-### Optional Gemini generation
+### Gemini generation
 
-```sh
-python -m pip install -r requirements-ai.txt
-```
+The main requirements file includes the Gemini SDK. Generation is opt-in.
 
 Use the environment, a deployment secret store, or a private `.env` file at the repository root with these settings.
 
 ```dotenv
 FOLIO_ENABLE_GEMINI=1
 GEMINI_API_KEY=replace_with_your_key
-GEMINI_MODEL=gemini-3.8-flash
+GEMINI_MODEL=gemini-3.5-flash-lite
 ```
 
 Set `.env` permissions to `0600`. The browser and terminal classify questions locally. Gemini receives an intent label, relevant vetted passages, and coarse descriptions such as whether historical average savings are positive. Raw questions, account IDs, records, numeric financial values, passwords and session tokens stay out of the Gemini payload. Generation is constrained to composing the supplied grounded sections, so follow-ups that require new data or independent financial research are outside its scope. [Gemini structured output](https://ai.google.dev/gemini-api/docs/structured-output)
